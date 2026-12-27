@@ -121,3 +121,9 @@ def test_category_filters():
     assert n.wanted(i, {"categories": ["engineering"]})
     assert not n.wanted(i, {"exclude_categories": ["Engineering"]})
     assert not n.wanted(i, {"url_contains": "/blog/"})
+
+
+def test_test_mode_sends_without_touching_state(web):
+    web["feed"] = rss(("social event", "1", n.time.time()))
+    assert n.test(SRC, CFG) == 0
+    assert titles(web) == ["social event"] and not n.STATE.exists()

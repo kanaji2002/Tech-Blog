@@ -249,6 +249,27 @@ def run(sources, cfg, dry=False):
     return 0 if ok else 1
 
 
+def test(sources, cfg):
+    """別々のブログの最新記事3件を判定して送る。既読の記録は変えない。"""
+    items = []
+    for src in sources:
+        if len(items) == 3:
+            break
+        try:
+            items += [i for i in fetch(src) if wanted(i, src)][:1]
+        except Exception as e:
+            print(f"[NG] {src['name']}: {type(e).__name__}: {e}")
+    for i in items:
+        enrich(i)
+    judged = judge(items, cfg)
+    for i in judged:
+        print(f"  判定={i['by']} score={i['score']} {i['source']} | {i['title']} | {i['topics']} | {i['summary']}")
+    post_discord({"content": "【テスト】動作確認用の通知です（スコアに関係なく送信）", "embeds": [embed(i) for i in judged]})
+    llm = sum(i["by"] == "llm" for i in judged)
+    print(f"テスト送信 {len(judged)}件（Gemini判定 {llm}件）")
+    return 1 if not judged or (os.environ.get("GEMINI_API_KEY") and llm < len(judged)) else 0
+
+
 def check(sources):
     bad = 0
     for s in sources:
@@ -267,6 +288,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true", help="全サイトを取得できるか確認（停止中も含む）")
     p.add_argument("--dry-run", action="store_true", help="送信も保存もせず結果だけ表示")
+    p.add_argument("--test", action="store_true", help="最新記事3件を判定してDiscordにテスト送信（既読は変えない）")
     a = p.parse_args()
     sources = yaml.safe_load((ROOT / "sources.yaml").read_text("utf-8"))["sources"]
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text("utf-8"))
@@ -275,7 +297,8 @@ def main():
     if not a.dry_run and not os.environ.get("DISCORD_WEBHOOK_URL"):
         print("DISCORD_WEBHOOK_URL が設定されていません")
         return 1
-    return run([s for s in sources if s.get("enabled", True)], cfg, a.dry_run)
+    active = [s for s in sources if s.get("enabled", True)]
+    return test(active, cfg) if a.test else run(active, cfg, a.dry_run)
 
 
 if __name__ == "__main__":

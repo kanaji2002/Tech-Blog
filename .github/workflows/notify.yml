@@ -7,7 +7,7 @@ on:
       mode:
         description: 実行モード
         type: choice
-        options: [notify, dry-run, check]
+        options: [notify, test, dry-run, check]
         default: notify
 
 permissions:
@@ -36,6 +36,7 @@ jobs:
         run: |
           case "$MODE" in
             check)   python notifier.py --check ;;
+            test)    python notifier.py --test ;;
             dry-run) python notifier.py --dry-run ;;
             *)       python notifier.py ;;
           esac

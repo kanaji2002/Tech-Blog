@@ -1,0 +1,26 @@
+# 通知する最低スコア（1〜5）。多すぎれば4、少なすぎれば2へ。
+min_score: 3
+# これより古い記事は通知しない（日）
+max_age_days: 14
+gemini_model: gemini-3.7-flash
+
+# 関心トピック。description はLLMの判定に、keywords はLLMが使えないときの判定に使う。
+topics:
+  バックエンド:
+    description: サーバーサイド開発、API、マイクロサービス、性能改善、信頼性
+    keywords: [バックエンド, backend, サーバーサイド, server-side, API, gRPC, マイクロサービス, microservice, microservices]
+  テスト:
+    description: 自動テスト、QA、品質保証、テスト戦略、E2E
+    keywords: [テスト, test, tests, testing, QA, E2E, 品質]
+  AI開発:
+    description: AIを使った開発、コーディングエージェント、LLMアプリの設計・評価・運用
+    keywords: [LLM, LLMs, エージェント, agent, agents, agentic, Claude Code, Copilot, Codex, MCP, RAG, 生成AI, AI駆動]
+  アーキテクチャ:
+    description: システム設計、リプレイス、移行、分散システム、スケーリング
+    keywords: [アーキテクチャ, architecture, 設計, リプレイス, 移行, migration, migrating, 分散システム, distributed, scaling]
+  データベース:
+    description: RDB、NoSQL、クエリ最適化、スキーマ変更、レプリケーション
+    keywords: [データベース, database, databases, DB, SQL, MySQL, PostgreSQL, Aurora, DynamoDB, Spanner, Redis, TiDB]
+  CI/CD:
+    description: CI、ビルド高速化、デプロイ、リリース自動化、GitHub Actions
+    keywords: [CI, CI/CD, GitHub Actions, デプロイ, deploy, deployment, ビルド, パイプライン]

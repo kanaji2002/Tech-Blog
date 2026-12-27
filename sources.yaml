@@ -1,0 +1,46 @@
+# 監視するテックブログ。追加・削除はこのファイルだけでOK。
+#   type: rss  … RSS/Atom
+#   type: html … RSSがないサイト。link_pattern に合うリンクを記事とみなす
+#   categories / exclude_categories … RSSのカテゴリで絞り込む（任意）
+#   url_contains … URLにこの文字列を含む記事だけ残す（任意）
+#   enabled: false … 一時停止
+sources:
+  - name: ZOZO
+    url: https://techblog.zozo.com/feed
+  - name: Mercari
+    url: https://engineering.mercari.com/blog/feed.xml
+  - name: every（エブリー）
+    url: https://tech.every.tv/feed
+  - name: Cookpad
+    url: https://techlife.cookpad.com/feed
+  - name: LINEヤフー
+    url: https://techblog.lycorp.co.jp/ja/feed/index.xml
+  - name: OpenAI
+    url: https://openai.com/news/rss.xml
+    categories: [Engineering]        # ニュース全体のRSSなので技術記事だけに絞る
+  - name: Anthropic
+    type: html
+    url: https://www.anthropic.com/engineering
+    link_pattern: '^/(engineering|research)/[^/?#]+$'
+  - name: GitHub
+    url: https://blog.github.com/feed/
+    exclude_categories: [Company news]
+  - name: Amazon Science
+    url: https://www.amazon.science/index.rss
+    url_contains: /blog/
+  - name: AWS Architecture
+    url: https://aws.amazon.com/blogs/architecture/feed/
+  - name: AWS Database
+    url: https://aws.amazon.com/blogs/database/feed/
+  - name: AWS DevOps
+    url: https://aws.amazon.com/blogs/devops/feed/
+
+  # 以下は自動取得できなかったため停止中（README参照）
+  - name: Uber
+    enabled: false
+    type: html
+    url: https://www.uber.com/us/en/blog/engineering/
+    link_pattern: '^/(us/en|en-US)/blog/[^/?#]+/?$'
+  - name: Qwen
+    enabled: false                   # このRSSは2025年9月で更新が止まっている
+    url: https://qwenlm.github.io/blog/index.xml

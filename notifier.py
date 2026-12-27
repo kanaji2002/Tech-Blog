@@ -142,7 +142,7 @@ summary は日本語2文以内。与えられた情報だけを使い、書か�
             "score": {"type": "integer"},
             "summary": {"type": "string"}}}}
     body = {"contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"responseFormat": {"text": {"mimeType": "application/json", "schema": schema}}}}
+            "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema}}
     model = os.environ.get("GEMINI_MODEL") or cfg["gemini_model"]
     r = requests.post(GEMINI.format(model), headers={"x-goog-api-key": key}, json=body, timeout=120)
     if not r.ok:

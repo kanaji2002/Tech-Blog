@@ -1792,6 +1792,7 @@
  },
  "GitHub": {
   "seen": [
+   "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
    "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
    "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
    "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
@@ -1862,6 +1863,8 @@
  },
  "AWS Database": {
   "seen": [
+   "https://aws.amazon.com/blogs/database/know-when-to-switch-amazon-aurora-mysql-compatible-edition-to-aurora-i-o-optimized/",
+   "https://aws.amazon.com/blogs/database/keep-logical-replication-slots-across-rds-for-postgresql-upgrades/",
    "https://aws.amazon.com/blogs/database/auto-scale-amazon-elasticache-for-valkey-and-redis-oss-on-custom-metrics/",
    "https://aws.amazon.com/blogs/database/monitor-amazon-rds-for-db2-with-cloudwatch-database-insights/",
    "https://aws.amazon.com/blogs/database/database-cluster-groups-for-amazon-aurora-is-now-available-in-preview/",
